@@ -11,6 +11,7 @@ import { deploy } from "../lib/commands/deploy.js";
 import { webhook } from "../lib/commands/webhook.js";
 import { runCreatesuperuser, runDumpdata, runLoaddata, runMigrate } from "../lib/commands/run.js";
 import { dbConnect } from "../lib/commands/db.js";
+import { config } from "../lib/commands/config.js";
 import { startMcpServer } from "../lib/mcp/server.js";
 import { notifyIfUpdateAvailable } from "../lib/update-check.js";
 import { registerCommands } from "../lib/presentation/cli/command-registry.js";
@@ -35,6 +36,7 @@ registerCommands(program, {
   verify,
   apps,
   deploy,
+  config,
   whoami,
   webhook,
   runLoaddata,
