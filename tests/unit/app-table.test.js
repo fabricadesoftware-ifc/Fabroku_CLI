@@ -13,3 +13,10 @@ test("renderer de apps mantém cabeçalho, status e total", () => {
   assert.match(output, /Running/);
   assert.match(output, /Total: 1 app\(s\)/);
 });
+
+test("domínio longo não cola na coluna de projeto", () => {
+  const output = renderAppsTable([
+    { id: 1, name: "biblioteca-api", status: "RUNNING", domain: "biblioteca-api.class.fabricadesoftware.ifc.edu.br", project: 7 },
+  ]);
+  assert.match(output, /ifc\.edu\.br {2,}7/);
+});
