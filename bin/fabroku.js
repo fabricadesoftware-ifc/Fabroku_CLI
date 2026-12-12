@@ -22,7 +22,7 @@ const program = new Command();
 
 program
   .name("fabroku")
-  .description("🚀 Fabroku CLI — Ferramenta de deploy para o Fabroku")
+  .description("CLI do Fabroku: deploy, migrations, banco e logs pelo terminal")
   .version(packageJson.version);
 
 program.hook("preAction", async (_thisCommand, actionCommand) => {
