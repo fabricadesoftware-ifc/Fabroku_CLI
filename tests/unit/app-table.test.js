@@ -11,7 +11,7 @@ test("renderer de apps mantém cabeçalho, status e total", () => {
   assert.match(output, /ID/);
   assert.match(output, /api/);
   assert.match(output, /Running/);
-  assert.match(output, /Total: 1 app\(s\)/);
+  assert.match(output, /\n1 app\(s\)/);
 });
 
 test("domínio longo não cola na coluna de projeto", () => {
