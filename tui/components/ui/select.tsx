@@ -87,7 +87,7 @@ export const Select = <T = string,>({
 
   const resolvedCursorColor = cursorColor ?? theme.colors.primary;
 
-  const { isFocused } = useInteraction(
+  useInteraction(
     (input, key) => {
       if (key.upArrow) {
         setActiveIndex((i) => {
