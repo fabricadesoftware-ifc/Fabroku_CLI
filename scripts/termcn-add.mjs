@@ -8,7 +8,7 @@
  *   node scripts/termcn-add.mjs --themes        # todos os temas ink/theme-*
  */
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const BASE = "https://termcn.dev/r/";
@@ -36,6 +36,7 @@ async function buscar(nome) {
   for (const dep of item.dependencies ?? []) npmDeps.add(dep);
   for (const file of item.files ?? []) {
     const alvo = join(ROOT, destino(file));
+    if (!alvo.startsWith(ROOT + sep)) throw new Error(`${nome}: caminho fora de tui/: ${alvo}`);
     mkdirSync(dirname(alvo), { recursive: true });
     writeFileSync(alvo, file.content);
   }
